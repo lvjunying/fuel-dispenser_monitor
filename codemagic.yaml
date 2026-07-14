@@ -1,0 +1,38 @@
+workflows:
+  master-app:
+    name: 主控端 APP
+    max_build_duration: 30
+    environment:
+      flutter: stable
+    scripts:
+      - name: 安装依赖
+        script: flutter pub get
+      - name: 分析代码
+        script: flutter analyze
+      - name: 编译主控端 APK
+        script: flutter build apk -t lib/main_master.dart --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
+
+  collector-app:
+    name: 采集端 APP
+    max_build_duration: 30
+    environment:
+      flutter: stable
+    scripts:
+      - name: 安装依赖
+        script: flutter pub get
+      - name: 分析代码
+        script: flutter analyze
+      - name: 编译采集端 APK
+        script: flutter build apk -t lib/main_collector.dart --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
